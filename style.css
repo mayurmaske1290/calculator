@@ -1,0 +1,283 @@
+/* ── Reset & Base ─────────────────────────────── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg-deep:     #0a0a12;
+  --bg-mid:      #11111f;
+  --glass-bg:    rgba(255, 255, 255, 0.045);
+  --glass-border:rgba(255, 255, 255, 0.10);
+  --glass-hover: rgba(255, 255, 255, 0.09);
+
+  --col-fn:      rgba(180, 180, 220, 0.18);
+  --col-fn-h:    rgba(200, 200, 240, 0.30);
+
+  --col-op:      rgba(100, 90, 255, 0.55);
+  --col-op-h:    rgba(120, 110, 255, 0.75);
+  --col-op-active: rgba(150, 140, 255, 0.90);
+
+  --col-eq:      linear-gradient(135deg, #7c6fff, #b06fff);
+  --col-eq-h:    linear-gradient(135deg, #9a8fff, #c88fff);
+
+  --text-main:   #f0eeff;
+  --text-dim:    rgba(220, 215, 255, 0.45);
+  --text-op:     #ffffff;
+
+  --radius-calc: 28px;
+  --radius-btn:  18px;
+  --shadow-calc: 0 32px 80px rgba(0,0,0,0.7), 0 0 0 1px rgba(255,255,255,0.06);
+  --shadow-btn:  0 4px 14px rgba(0,0,0,0.35);
+}
+
+/* ── Background ───────────────────────────────── */
+body {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--bg-deep);
+  font-family: 'DM Mono', monospace;
+  overflow: hidden;
+  position: relative;
+}
+
+.bg-orbs {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.35;
+  animation: drift 14s ease-in-out infinite alternate;
+}
+
+.orb-1 {
+  width: 420px; height: 420px;
+  background: radial-gradient(circle, #5b3fff, transparent 70%);
+  top: -10%; left: -10%;
+  animation-delay: 0s;
+}
+
+.orb-2 {
+  width: 300px; height: 300px;
+  background: radial-gradient(circle, #b03fff, transparent 70%);
+  bottom: 5%; right: -5%;
+  animation-delay: -5s;
+}
+
+.orb-3 {
+  width: 250px; height: 250px;
+  background: radial-gradient(circle, #3f7fff, transparent 70%);
+  top: 50%; left: 55%;
+  animation-delay: -9s;
+}
+
+@keyframes drift {
+  from { transform: translate(0, 0) scale(1); }
+  to   { transform: translate(30px, 40px) scale(1.08); }
+}
+
+/* ── Calculator Shell ─────────────────────────── */
+.calculator {
+  position: relative;
+  z-index: 1;
+  width: 340px;
+  padding: 24px;
+  border-radius: var(--radius-calc);
+  background: var(--glass-bg);
+  backdrop-filter: blur(28px) saturate(140%);
+  -webkit-backdrop-filter: blur(28px) saturate(140%);
+  border: 1px solid var(--glass-border);
+  box-shadow: var(--shadow-calc);
+  animation: popIn 0.5s cubic-bezier(0.34, 1.56, 0.64, 1) both;
+}
+
+@keyframes popIn {
+  from { opacity: 0; transform: scale(0.88) translateY(24px); }
+  to   { opacity: 1; transform: scale(1) translateY(0); }
+}
+
+/* ── Display ──────────────────────────────────── */
+.display {
+  background: rgba(0,0,0,0.25);
+  border: 1px solid rgba(255,255,255,0.07);
+  border-radius: 16px;
+  padding: 20px 22px 16px;
+  margin-bottom: 20px;
+  min-height: 102px;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.expression {
+  font-family: 'DM Mono', monospace;
+  font-size: 13px;
+  color: var(--text-dim);
+  min-height: 18px;
+  word-break: break-all;
+  text-align: right;
+  letter-spacing: 0.02em;
+  transition: opacity 0.2s;
+}
+
+.result {
+  font-family: 'Syne', sans-serif;
+  font-size: 48px;
+  font-weight: 700;
+  color: var(--text-main);
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+  transition: transform 0.12s ease, opacity 0.12s ease;
+  word-break: break-all;
+  text-align: right;
+}
+
+.result.pop {
+  animation: resultPop 0.18s ease;
+}
+
+@keyframes resultPop {
+  0%   { transform: scale(1); }
+  50%  { transform: scale(1.06); }
+  100% { transform: scale(1); }
+}
+
+/* ── Button Grid ──────────────────────────────── */
+.buttons {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* ── Base Button ──────────────────────────────── */
+.btn {
+  position: relative;
+  height: 64px;
+  border: none;
+  border-radius: var(--radius-btn);
+  font-family: 'Syne', sans-serif;
+  font-size: 20px;
+  font-weight: 700;
+  cursor: pointer;
+  outline: none;
+  transition:
+    transform 0.12s cubic-bezier(0.34, 1.56, 0.64, 1),
+    background 0.15s ease,
+    box-shadow 0.15s ease;
+  box-shadow: var(--shadow-btn);
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  overflow: hidden;
+}
+
+/* Ripple pseudo-element */
+.btn::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background: rgba(255,255,255,0.12);
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.btn:hover::after  { opacity: 1; }
+.btn:active::after { opacity: 0.25; }
+
+.btn:hover  { transform: translateY(-2px) scale(1.04); }
+.btn:active { transform: translateY(0px)  scale(0.97); }
+
+/* ── Number Buttons ───────────────────────────── */
+.btn-num {
+  background: var(--glass-bg);
+  border: 1px solid var(--glass-border);
+  color: var(--text-main);
+}
+
+.btn-num:hover {
+  background: var(--glass-hover);
+  border-color: rgba(255,255,255,0.18);
+}
+
+/* ── Function Buttons (AC, +/-, %) ───────────── */
+.btn-fn {
+  background: var(--col-fn);
+  border: 1px solid rgba(255,255,255,0.12);
+  color: var(--text-main);
+  font-size: 17px;
+}
+
+.btn-fn:hover {
+  background: var(--col-fn-h);
+}
+
+/* ── Operator Buttons ─────────────────────────── */
+.btn-op {
+  background: var(--col-op);
+  border: 1px solid rgba(160, 140, 255, 0.30);
+  color: var(--text-op);
+  font-size: 24px;
+}
+
+.btn-op:hover {
+  background: var(--col-op-h);
+  box-shadow: 0 4px 20px rgba(100, 80, 255, 0.45);
+}
+
+.btn-op.active-op {
+  background: var(--col-op-active);
+  box-shadow: 0 0 0 2px rgba(180,160,255,0.5), 0 4px 20px rgba(100,80,255,0.5);
+}
+
+/* ── Equals Button ────────────────────────────── */
+.btn-eq {
+  background: var(--col-eq);
+  border: none;
+  color: #fff;
+  font-size: 26px;
+  box-shadow: 0 6px 24px rgba(124, 111, 255, 0.5);
+}
+
+.btn-eq:hover {
+  background: var(--col-eq-h);
+  box-shadow: 0 8px 32px rgba(140, 120, 255, 0.65);
+}
+
+/* ── Zero Button (wide) ───────────────────────── */
+.btn-zero {
+  grid-column: span 2;
+  text-align: left;
+  padding-left: 26px;
+}
+
+/* ── Responsive ───────────────────────────────── */
+@media (max-width: 400px) {
+  .calculator {
+    width: 96vw;
+    padding: 18px;
+  }
+
+  .btn {
+    height: 56px;
+    font-size: 18px;
+  }
+
+  .result {
+    font-size: 40px;
+  }
+
+  .buttons {
+    gap: 9px;
+  }
+}
